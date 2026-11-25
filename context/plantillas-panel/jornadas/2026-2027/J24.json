@@ -1,0 +1,126 @@
+{
+  "nombre": "J24",
+  "fecha_cierre": "2026-11-24T21:00:00",
+  "partidos": [
+    {
+      "orden": 1,
+      "competicion": "Champions League",
+      "equipo_local": "Arsenal",
+      "equipo_visitante": "B. Dortmund",
+      "fecha_hora": "2026-11-24T21:00:00",
+      "canal": "M+ Liga de Campeones"
+    },
+    {
+      "orden": 2,
+      "competicion": "Champions League",
+      "equipo_local": "Feyenoord",
+      "equipo_visitante": "Porto",
+      "fecha_hora": "2026-11-24T21:00:00",
+      "canal": "M+ Liga de Campeones"
+    },
+    {
+      "orden": 3,
+      "competicion": "Champions League",
+      "equipo_local": "Manchester City",
+      "equipo_visitante": "Napoli",
+      "fecha_hora": "2026-11-24T21:00:00",
+      "canal": "M+ Liga de Campeones"
+    },
+    {
+      "orden": 4,
+      "competicion": "Champions League",
+      "equipo_local": "Real Madrid",
+      "equipo_visitante": "PSV",
+      "fecha_hora": "2026-11-24T21:00:00",
+      "canal": "M+ Liga de Campeones"
+    },
+    {
+      "orden": 5,
+      "competicion": "Champions League",
+      "equipo_local": "Slovan Bratislava",
+      "equipo_visitante": "Real Betis",
+      "fecha_hora": "2026-11-24T21:00:00",
+      "canal": "M+ Liga de Campeones"
+    },
+    {
+      "orden": 6,
+      "competicion": "Champions League",
+      "equipo_local": "Sabah",
+      "equipo_visitante": "FC Barcelona",
+      "fecha_hora": "2026-11-25T18:45:00",
+      "canal": "M+ Liga de Campeones"
+    },
+    {
+      "orden": 7,
+      "competicion": "Champions League",
+      "equipo_local": "Slavia Praha",
+      "equipo_visitante": "Villarreal",
+      "fecha_hora": "2026-11-25T18:45:00",
+      "canal": "M+ Liga de Campeones"
+    },
+    {
+      "orden": 8,
+      "competicion": "Champions League",
+      "equipo_local": "Club Brugge",
+      "equipo_visitante": "Liverpool",
+      "fecha_hora": "2026-11-25T21:00:00",
+      "canal": "M+ Liga de Campeones"
+    },
+    {
+      "orden": 9,
+      "competicion": "Champions League",
+      "equipo_local": "Inter",
+      "equipo_visitante": "Stuttgart",
+      "fecha_hora": "2026-11-25T21:00:00",
+      "canal": "M+ Liga de Campeones"
+    },
+    {
+      "orden": 10,
+      "competicion": "Champions League",
+      "equipo_local": "PSG",
+      "equipo_visitante": "Roma",
+      "fecha_hora": "2026-11-25T21:00:00",
+      "canal": "M+ Liga de Campeones"
+    },
+    {
+      "orden": 11,
+      "competicion": "Champions League",
+      "equipo_local": "Shakhtar Donetsk",
+      "equipo_visitante": "Fenerbahçe",
+      "fecha_hora": "2026-11-25T21:00:00",
+      "canal": "M+ Liga de Campeones"
+    },
+    {
+      "orden": 12,
+      "competicion": "Champions League",
+      "equipo_local": "Sporting CP",
+      "equipo_visitante": "Manchester United",
+      "fecha_hora": "2026-11-25T21:00:00",
+      "canal": "M+ Liga de Campeones"
+    },
+    {
+      "orden": 13,
+      "competicion": "Europa League",
+      "equipo_local": "Celta",
+      "equipo_visitante": "AFC Bournemouth",
+      "fecha_hora": "2026-11-26T18:45:00",
+      "canal": "M+ Liga de Campeones"
+    },
+    {
+      "orden": 14,
+      "competicion": "Europa League",
+      "equipo_local": "Crystal Palace",
+      "equipo_visitante": "Real Sociedad",
+      "fecha_hora": "2026-11-26T21:00:00",
+      "canal": "M+ Liga de Campeones"
+    },
+    {
+      "orden": 15,
+      "competicion": "Champions League",
+      "equipo_local": "Atlético de Madrid",
+      "equipo_visitante": "Viking Stavanger",
+      "fecha_hora": "2026-11-25T21:00:00",
+      "canal": "M+ Liga de Campeones"
+    }
+  ]
+}

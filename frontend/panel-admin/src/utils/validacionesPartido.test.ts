@@ -1,5 +1,37 @@
 import { describe, expect, it } from 'vitest';
-import { validarPartidoParaJornada } from './validacionesPartido';
+import { validarFinalizacionPartido, validarPartidoParaJornada } from './validacionesPartido';
+
+describe('validarFinalizacionPartido', () => {
+  it('rechaza finalizar si falta el resultado de alguno de los equipos', () => {
+    const error = validarFinalizacionPartido({
+      golesLocal: 2,
+      golesVisitante: null,
+      resultadoCambiado: false,
+    });
+
+    expect(error?.mensaje).toContain('ambos equipos');
+  });
+
+  it('rechaza finalizar si hay cambios del marcador sin guardar', () => {
+    const error = validarFinalizacionPartido({
+      golesLocal: 2,
+      golesVisitante: 1,
+      resultadoCambiado: true,
+    });
+
+    expect(error?.mensaje).toContain('Guarda los cambios');
+  });
+
+  it('permite finalizar cuando el resultado está completo y guardado', () => {
+    const error = validarFinalizacionPartido({
+      golesLocal: 2,
+      golesVisitante: 1,
+      resultadoCambiado: false,
+    });
+
+    expect(error).toBeNull();
+  });
+});
 
 describe('validarPartidoParaJornada', () => {
   it('rechaza una fecha anterior a la fecha de cierre', () => {

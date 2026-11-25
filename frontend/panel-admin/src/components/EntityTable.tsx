@@ -12,6 +12,7 @@ export interface ColumnaTabla<T> {
 interface EntityTableProps<T extends { id: number }> {
   columnas: ColumnaTabla<T>[];
   filas: T[];
+  ordenInicial?: { clave: string; direccion: Direccion };
   onVerFicha: (fila: T) => void;
   onEditar: (fila: T) => void;
   onEliminar: (fila: T) => void;
@@ -28,9 +29,16 @@ type Direccion = 'asc' | 'desc';
  * ficha de detalle del registro. Incluye ordenación por columna (click en la
  * cabecera) y paginación de 20 filas por página.
  */
-export function EntityTable<T extends { id: number }>({ columnas, filas, onVerFicha, onEditar, onEliminar }: EntityTableProps<T>) {
-  const [columnaOrden, setColumnaOrden] = useState<string | null>(null);
-  const [direccion, setDireccion] = useState<Direccion>('asc');
+export function EntityTable<T extends { id: number }>({
+  columnas,
+  filas,
+  ordenInicial,
+  onVerFicha,
+  onEditar,
+  onEliminar,
+}: EntityTableProps<T>) {
+  const [columnaOrden, setColumnaOrden] = useState<string | null>(ordenInicial?.clave ?? null);
+  const [direccion, setDireccion] = useState<Direccion>(ordenInicial?.direccion ?? 'asc');
   const [paginaActual, setPaginaActual] = useState(1);
 
   function alternarOrden(columna: ColumnaTabla<T>) {

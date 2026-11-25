@@ -1,0 +1,126 @@
+{
+  "nombre": "J26",
+  "fecha_cierre": "2026-12-01T20:00:00",
+  "partidos": [
+    {
+      "orden": 1,
+      "competicion": "Primera División",
+      "equipo_local": "Real Sociedad",
+      "equipo_visitante": "Real Madrid",
+      "fecha_hora": "2026-12-02T19:00:00",
+      "canal": "M+ LaLiga"
+    },
+    {
+      "orden": 2,
+      "competicion": "Copa del Rey",
+      "equipo_local": "Albacete",
+      "equipo_visitante": "UD Las Palmas",
+      "fecha_hora": "2026-12-01T20:00:00",
+      "canal": null
+    },
+    {
+      "orden": 3,
+      "competicion": "Copa del Rey",
+      "equipo_local": "FC Cartagena",
+      "equipo_visitante": "Elche",
+      "fecha_hora": "2026-12-01T21:00:00",
+      "canal": "M+ LaLiga"
+    },
+    {
+      "orden": 4,
+      "competicion": "Copa del Rey",
+      "equipo_local": "CD Extremadura",
+      "equipo_visitante": "Real Betis",
+      "fecha_hora": "2026-12-01T21:00:00",
+      "canal": "Teledeporte"
+    },
+    {
+      "orden": 5,
+      "competicion": "Copa del Rey",
+      "equipo_local": "Numancia",
+      "equipo_visitante": "Athletic Club",
+      "fecha_hora": "2026-12-01T21:00:00",
+      "canal": "M+ LaLiga"
+    },
+    {
+      "orden": 6,
+      "competicion": "Copa del Rey",
+      "equipo_local": "Mirandés",
+      "equipo_visitante": "Leganés",
+      "fecha_hora": "2026-12-02T20:00:00",
+      "canal": null
+    },
+    {
+      "orden": 7,
+      "competicion": "Copa del Rey",
+      "equipo_local": "Almería",
+      "equipo_visitante": "Granada",
+      "fecha_hora": "2026-12-02T20:00:00",
+      "canal": null
+    },
+    {
+      "orden": 8,
+      "competicion": "Copa del Rey",
+      "equipo_local": "Rayo Majadahonda",
+      "equipo_visitante": "Mallorca",
+      "fecha_hora": "2026-12-02T21:00:00",
+      "canal": null
+    },
+    {
+      "orden": 9,
+      "competicion": "Copa del Rey",
+      "equipo_local": "Sestao River",
+      "equipo_visitante": "Villarreal",
+      "fecha_hora": "2026-12-02T21:00:00",
+      "canal": "M+ LaLiga"
+    },
+    {
+      "orden": 10,
+      "competicion": "Copa del Rey",
+      "equipo_local": "CD Atlético Paso",
+      "equipo_visitante": "Sevilla",
+      "fecha_hora": "2026-12-03T19:00:00",
+      "canal": "M+ LaLiga"
+    },
+    {
+      "orden": 11,
+      "competicion": "Copa del Rey",
+      "equipo_local": "SD Amorebieta",
+      "equipo_visitante": "Osasuna",
+      "fecha_hora": "2026-12-03T21:00:00",
+      "canal": "M+ LaLiga"
+    },
+    {
+      "orden": 12,
+      "competicion": "Copa del Rey",
+      "equipo_local": "Real Zaragoza",
+      "equipo_visitante": "Burgos CF",
+      "fecha_hora": "2026-12-03T21:00:00",
+      "canal": "M+ LaLiga"
+    },
+    {
+      "orden": 13,
+      "competicion": "Copa del Rey",
+      "equipo_local": "CD Coria",
+      "equipo_visitante": "Málaga",
+      "fecha_hora": "2026-12-03T21:00:00",
+      "canal": "M+ LaLiga"
+    },
+    {
+      "orden": 14,
+      "competicion": "Copa del Rey",
+      "equipo_local": "Real Jaén",
+      "equipo_visitante": "Valencia",
+      "fecha_hora": "2026-12-03T21:00:00",
+      "canal": "M+ LaLiga"
+    },
+    {
+      "orden": 15,
+      "competicion": "Primera División",
+      "equipo_local": "FC Barcelona",
+      "equipo_visitante": "Atlético de Madrid",
+      "fecha_hora": "2026-12-02T21:30:00",
+      "canal": "DAZN"
+    }
+  ]
+}

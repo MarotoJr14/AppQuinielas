@@ -181,6 +181,7 @@ export function JornadasPage() {
         <EntityTable
           columnas={columnas}
           filas={filtradas}
+          ordenInicial={{ clave: 'fecha_cierre', direccion: 'desc' }}
           onVerFicha={(j) => void abrirFicha(j)}
           onEditar={(j) => navigate(`/jornadas/${j.id}`)}
           onEliminar={setJornadaAEliminar}

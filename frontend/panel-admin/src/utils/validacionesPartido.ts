@@ -2,6 +2,26 @@ export interface ErrorValidacionPartido {
   mensaje: string;
 }
 
+export function validarFinalizacionPartido({
+  golesLocal,
+  golesVisitante,
+  resultadoCambiado,
+}: {
+  golesLocal: number | null;
+  golesVisitante: number | null;
+  resultadoCambiado: boolean;
+}): ErrorValidacionPartido | null {
+  if (golesLocal === null || golesVisitante === null) {
+    return { mensaje: 'No se puede finalizar el partido hasta guardar un resultado para ambos equipos.' };
+  }
+
+  if (resultadoCambiado) {
+    return { mensaje: 'Guarda los cambios del marcador antes de finalizar el partido.' };
+  }
+
+  return null;
+}
+
 export function validarPartidoParaJornada({
   fechaHora,
   equipoLocalId,

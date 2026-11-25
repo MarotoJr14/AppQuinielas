@@ -33,7 +33,7 @@ import type {
   TemporadaCompeticion,
 } from '../types/models';
 import { formatearFecha, inputLocalAIso, isoAInputLocal } from '../utils/fechas';
-import { validarPartidoParaJornada } from '../utils/validacionesPartido';
+import { validarFinalizacionPartido, validarPartidoParaJornada } from '../utils/validacionesPartido';
 
 export function JornadaDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -128,8 +128,20 @@ export function JornadaDetailPage() {
     return 'finalizado';
   }
 
-  async function ciclarEstado(partido: Partido) {
+  async function ciclarEstado(partido: Partido, resultadoCambiado: boolean) {
     if (partido.estado === 'finalizado' || partidosActualizandoEstado.has(partido.id)) return;
+    if (partido.estado === 'en_juego') {
+      const errorValidacion = validarFinalizacionPartido({
+        golesLocal: partido.goles_local,
+        golesVisitante: partido.goles_visitante,
+        resultadoCambiado,
+      });
+      if (errorValidacion) {
+        mostrarError(errorValidacion.mensaje);
+        return;
+      }
+    }
+
     const siguiente = siguienteEstadoPartido(partido.estado);
 
     setPartidosActualizandoEstado((actuales) => new Set(actuales).add(partido.id));
@@ -219,7 +231,7 @@ export function JornadaDetailPage() {
                     nombreCompeticion={nombreCompeticion(partido.competicion_temporada_id)}
                     nombreLocal={nombreEquipo(partido.equipo_local_id)}
                     nombreVisitante={nombreEquipo(partido.equipo_visitante_id)}
-                    onCambiarEstado={() => void ciclarEstado(partido)}
+                    onCambiarEstado={(resultadoCambiado) => void ciclarEstado(partido, resultadoCambiado)}
                     onGuardarResultado={async (golesLocal, golesVisitante) => {
                       try {
                         const actualizado = await registrarResultado(partido.id, golesLocal, golesVisitante);
@@ -302,7 +314,7 @@ interface FilaPartidoProps {
   nombreCompeticion: string;
   nombreLocal: string;
   nombreVisitante: string;
-  onCambiarEstado: () => void;
+  onCambiarEstado: (resultadoCambiado: boolean) => void;
   onGuardarResultado: (golesLocal: number, golesVisitante: number) => Promise<void>;
   onModificar: () => void;
 }
@@ -350,7 +362,7 @@ function FilaPartido({
         <button
           type="button"
           className="circulo-estado-boton"
-          onClick={onCambiarEstado}
+          onClick={() => onCambiarEstado(resultadoCambiado)}
           disabled={estado === 'finalizado' || actualizandoEstado}
           title={`${info.texto}${estado === 'finalizado' ? '' : ' (click para avanzar)'}`}
           aria-label={info.texto}

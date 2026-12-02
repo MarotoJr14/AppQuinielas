@@ -67,6 +67,11 @@ class ColumnaService:
         pleno_al_15 = [p for p in partidos_por_id.values() if p.orden == 15]
 
         if not es_elige8:
+            if len(por_partido) != len(partidos_normales):
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail="La columna normal debe tener exactamente los 14 pronosticos 1X2.",
+                )
             faltantes = [
                 p.orden for p in partidos_normales if por_partido.get(p.id) is None or por_partido[p.id].signo is None
             ]
@@ -77,13 +82,19 @@ class ColumnaService:
                 )
             return
 
-        normales_rellenos = [
-            p for p in partidos_normales if por_partido.get(p.id) is not None and por_partido[p.id].signo is not None
+        normales_payload = [
+            p for p in por_partido.values()
+            if partidos_por_id[p.partido_id].orden != 15
         ]
-        if len(normales_rellenos) != MAX_PRONOSTICOS_ELIGE8_NORMALES:
+        if len(normales_payload) != MAX_PRONOSTICOS_ELIGE8_NORMALES:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="La columna Elige 8 debe tener exactamente 8 pronosticos 1X2.",
+            )
+        if any(p.signo is None for p in normales_payload):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="La columna Elige 8 debe tener exactamente 8 pronosticos 1X2 completos.",
             )
         if not pleno_al_15:
             raise HTTPException(
@@ -231,36 +242,40 @@ class ColumnaService:
         self._validar_pronosticos_completos(datos.pronosticos, partidos_por_id, columna.es_elige8)
         if columna.es_elige8:
             self._validar_pronosticos_elige8(db, apuesta.id, columna.usuario_id, datos.pronosticos, partidos_por_id)
-        else:
-            for partido in partidos:
-                if partido.orden != 15:
-                    continue
-                existente = pronostico_repository.get_por_columna_partido(db, columna.id, partido.id)
-                if existente is not None:
-                    db.delete(existente)
 
-        for p in self._pronosticos_guardables(datos.pronosticos, partidos_por_id, columna.es_elige8):
+        pronosticos_guardables = self._pronosticos_guardables(
+            datos.pronosticos,
+            partidos_por_id,
+            columna.es_elige8,
+        )
+        for existente in pronostico_repository.list_por_columna(db, columna.id):
+            db.delete(existente)
+
+        for p in pronosticos_guardables:
             if p.partido_id not in partidos_por_id:
                 raise HTTPException(
                     status_code=status.HTTP_400_BAD_REQUEST,
                     detail=f"El partido {p.partido_id} no pertenece a esta jornada.",
                 )
-            existente = pronostico_repository.get_por_columna_partido(db, columna.id, p.partido_id)
-            if existente is None:
-                db.add(
-                    Pronostico(
-                        columna_id=columna.id,
-                        partido_id=p.partido_id,
-                        signo=p.signo,
-                        pleno15_local=p.pleno15_local,
-                        pleno15_visitante=p.pleno15_visitante,
-                    )
+            db.add(
+                Pronostico(
+                    columna_id=columna.id,
+                    partido_id=p.partido_id,
+                    signo=p.signo,
+                    pleno15_local=p.pleno15_local,
+                    pleno15_visitante=p.pleno15_visitante,
                 )
-            else:
-                existente.signo = p.signo
-                existente.pleno15_local = p.pleno15_local
-                existente.pleno15_visitante = p.pleno15_visitante
-                db.add(existente)
+            )
+
+        if not columna.es_elige8 and columna.usuario_id == apuesta.usuario_elige8_id:
+            columna_elige8 = columna_repository.get_elige8(db, apuesta.id)
+            if columna_elige8 is not None:
+                pronosticos_nuevos = self._pronosticos_por_partido(datos.pronosticos)
+                for pronostico_elige8 in pronostico_repository.list_por_columna(db, columna_elige8.id):
+                    if pronostico_elige8.partido_id not in pronosticos_nuevos:
+                        continue
+                    pronostico_elige8.signo = pronosticos_nuevos[pronostico_elige8.partido_id].signo
+                    db.add(pronostico_elige8)
 
         db.commit()
         db.refresh(columna)

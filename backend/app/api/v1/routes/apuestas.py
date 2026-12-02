@@ -1,12 +1,13 @@
 from typing import Any
 
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.api.v1.deps import get_current_user_id
 from app.db.deps import get_db
 from app.schemas.apuesta import ApuestaCreate, ApuestaRead, ApuestaReadDetalle, ApuestaUsuarioElige8Update, RankingFila
 from app.services.apuesta_service import apuesta_service
+from app.models.enums import EstadoJornadaEnum
 
 router = APIRouter(prefix="/apuestas", tags=["Apuestas (quinielas)"])
 
@@ -22,8 +23,20 @@ def listar_cola(grupo_id: int, db: Session = Depends(get_db)):
 
 
 @router.get("/grupo/{grupo_id}/historial", response_model=list[ApuestaRead])
-def listar_historial(grupo_id: int, db: Session = Depends(get_db)):
-    return apuesta_service.listar_historial_grupo(db, grupo_id)
+def listar_historial(
+    grupo_id: int,
+    estado_jornada: str | None = None,
+    skip: int = 0,
+    limit: int | None = None,
+    db: Session = Depends(get_db),
+):
+    estado = None
+    if estado_jornada is not None:
+        try:
+            estado = EstadoJornadaEnum(estado_jornada)
+        except ValueError:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Estado de jornada no válido.")
+    return apuesta_service.listar_historial_grupo(db, grupo_id, estado, skip, limit)
 
 
 @router.get("/grupo/{grupo_id}/en-curso", response_model=list[ApuestaRead])

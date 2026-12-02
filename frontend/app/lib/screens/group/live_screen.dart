@@ -41,8 +41,11 @@ class _LiveScreenState extends State<LiveScreen> {
     try {
       final auth = context.read<AuthProvider>();
       final groupProvider = context.read<GroupProvider>();
-      final enCurso = await auth.apuestaService
-          .listarEnCurso(groupProvider.grupoActual!.id);
+      final enCurso = await auth.apuestaService.listarHistorial(
+        groupProvider.grupoActual!.id,
+        estadoJornada: 'en_curso',
+        limit: 1,
+      );
       for (final apuesta in enCurso) {
         // Obtener la jornada asociada
         final jornada = await auth.jornadaService.obtener(apuesta.jornadaId);
@@ -69,6 +72,7 @@ class _LiveScreenState extends State<LiveScreen> {
             .toList();
 
         _competicionesPorJornada[jornada.id] = nombres.join(' · ');
+        break;
       }
 
       setState(() {});

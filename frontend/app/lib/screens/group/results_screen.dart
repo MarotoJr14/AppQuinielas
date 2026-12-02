@@ -61,16 +61,18 @@ class _ResultsScreenState extends State<ResultsScreen> {
     required AuthProvider auth,
     required int grupoId,
   }) async {
-    final apuestas = await auth.apuestaService.listarFinalizadas(
+    final apuestas = await auth.apuestaService.listarHistorial(
       grupoId,
+      estadoJornada: 'finalizada',
       skip: _finalizadas.length,
       limit: 10,
     );
 
     for (final apuesta in apuestas) {
       if (_finalizadas.any((existente) => existente.id == apuesta.id)) continue;
-      _finalizadas.add(apuesta);
       final jornada = await auth.jornadaService.obtener(apuesta.jornadaId);
+      if (jornada.estado != EstadoJornada.finalizada) continue;
+      _finalizadas.add(apuesta);
       _jornadas[apuesta.jornadaId] = jornada;
       final competiciones = await auth.partidoService
           .listarCompeticionesPorTemporada(jornada.temporadaId);

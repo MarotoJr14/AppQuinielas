@@ -23,8 +23,20 @@ class ApuestaService {
     return (data as List<dynamic>).map((e) => Apuesta.fromJson(e as Map<String, dynamic>)).toList();
   }
 
-  Future<List<Apuesta>> listarHistorial(int grupoId) async {
-    final data = await client.get('/apuestas/grupo/$grupoId/historial');
+  Future<List<Apuesta>> listarHistorial(
+    int grupoId, {
+    String? estadoJornada,
+    int skip = 0,
+    int? limit,
+  }) async {
+    final data = await client.get(
+      '/apuestas/grupo/$grupoId/historial',
+      query: {
+        if (estadoJornada != null) 'estado_jornada': estadoJornada,
+        if (skip != 0) 'skip': skip,
+        if (limit != null) 'limit': limit,
+      },
+    );
     return (data as List<dynamic>).map((e) => Apuesta.fromJson(e as Map<String, dynamic>)).toList();
   }
 

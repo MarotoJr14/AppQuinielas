@@ -66,9 +66,29 @@ class ApuestaService:
         )
         return sorted(apuestas, key=lambda a: a.jornada.fecha_cierre)
 
-    def listar_historial_grupo(self, db: Session, grupo_id: int) -> list[Apuesta]:
+    def listar_historial_grupo(
+        self,
+        db: Session,
+        grupo_id: int,
+        estado_jornada: EstadoJornadaEnum | None = None,
+        skip: int = 0,
+        limit: int | None = None,
+    ) -> list[Apuesta]:
+        if estado_jornada is not None:
+            apuestas = apuesta_repository.list_por_grupo_estado_jornada(
+                db,
+                grupo_id,
+                estado_jornada,
+                skip=skip,
+                limit=limit if limit is not None else 10,
+            )
+            return apuestas
+
         apuestas = apuesta_repository.list_por_grupo_estado(db, grupo_id)
-        return sorted(apuestas, key=lambda a: a.jornada.fecha_cierre, reverse=True)
+        apuestas = sorted(apuestas, key=lambda a: a.jornada.fecha_cierre, reverse=True)
+        if limit is not None:
+            apuestas = apuestas[skip:skip + limit]
+        return apuestas
 
     def listar_en_curso_grupo(self, db: Session, grupo_id: int) -> list[Apuesta]:
         return apuesta_repository.list_por_grupo_estado_jornada(

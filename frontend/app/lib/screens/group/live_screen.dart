@@ -5,7 +5,6 @@ import '../../models/apuesta.dart';
 import '../../models/temporada_jornada.dart';
 import '../../state/auth_provider.dart';
 import '../../state/group_provider.dart';
-import '../../utils/apuesta_utils.dart';
 import '../../widgets/app_scaffold.dart';
 import '../../widgets/common.dart';
 import 'queue_detail_screen.dart';
@@ -42,9 +41,9 @@ class _LiveScreenState extends State<LiveScreen> {
     try {
       final auth = context.read<AuthProvider>();
       final groupProvider = context.read<GroupProvider>();
-      final historial = await auth.apuestaService
-          .listarHistorial(groupProvider.grupoActual!.id);
-      for (final apuesta in historial) {
+      final enCurso = await auth.apuestaService
+          .listarEnCurso(groupProvider.grupoActual!.id);
+      for (final apuesta in enCurso) {
         // Obtener la jornada asociada
         final jornada = await auth.jornadaService.obtener(apuesta.jornadaId);
         // Solo mostrar apuestas cuya jornada esté en curso

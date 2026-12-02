@@ -28,6 +28,19 @@ class ApuestaService {
     return (data as List<dynamic>).map((e) => Apuesta.fromJson(e as Map<String, dynamic>)).toList();
   }
 
+  Future<List<Apuesta>> listarEnCurso(int grupoId) async {
+    final data = await client.get('/apuestas/grupo/$grupoId/en-curso');
+    return (data as List<dynamic>).map((e) => Apuesta.fromJson(e as Map<String, dynamic>)).toList();
+  }
+
+  Future<List<Apuesta>> listarFinalizadas(int grupoId, {int skip = 0, int limit = 10}) async {
+    final data = await client.get(
+      '/apuestas/grupo/$grupoId/finalizadas',
+      query: {'skip': skip, 'limit': limit},
+    );
+    return (data as List<dynamic>).map((e) => Apuesta.fromJson(e as Map<String, dynamic>)).toList();
+  }
+
   Future<Apuesta> obtener(int apuestaId) async {
     final data = await client.get('/apuestas/$apuestaId');
     return Apuesta.fromJson(data as Map<String, dynamic>);

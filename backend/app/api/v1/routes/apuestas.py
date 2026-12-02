@@ -26,6 +26,16 @@ def listar_historial(grupo_id: int, db: Session = Depends(get_db)):
     return apuesta_service.listar_historial_grupo(db, grupo_id)
 
 
+@router.get("/grupo/{grupo_id}/en-curso", response_model=list[ApuestaRead])
+def listar_en_curso(grupo_id: int, db: Session = Depends(get_db)):
+    return apuesta_service.listar_en_curso_grupo(db, grupo_id)
+
+
+@router.get("/grupo/{grupo_id}/finalizadas", response_model=list[ApuestaRead])
+def listar_finalizadas(grupo_id: int, skip: int = 0, limit: int = 10, db: Session = Depends(get_db)):
+    return apuesta_service.listar_finalizadas_grupo(db, grupo_id, skip, limit)
+
+
 @router.get("/{apuesta_id}", response_model=ApuestaRead)
 def obtener_apuesta(apuesta_id: int, db: Session = Depends(get_db)):
     return apuesta_service.obtener(db, apuesta_id)

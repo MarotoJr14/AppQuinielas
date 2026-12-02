@@ -21,6 +21,24 @@ class ApuestaRepository(BaseRepository[Apuesta]):
             stmt = stmt.where(Apuesta.estado == estado)
         return list(db.scalars(stmt).all())
 
+    def list_por_grupo_estado_jornada(
+        self,
+        db: Session,
+        grupo_id: int,
+        estado_jornada: EstadoJornadaEnum,
+        skip: int = 0,
+        limit: int = 10,
+    ) -> list[Apuesta]:
+        stmt = (
+            select(Apuesta)
+            .join(Jornada, Apuesta.jornada_id == Jornada.id)
+            .where(Apuesta.grupo_id == grupo_id, Jornada.estado == estado_jornada)
+            .order_by(Jornada.fecha_cierre.desc())
+            .offset(skip)
+            .limit(limit)
+        )
+        return list(db.scalars(stmt).all())
+
     def list_por_grupo_estados(self, db: Session, grupo_id: int, estados: list[str]) -> list[Apuesta]:
         stmt = select(Apuesta).join(Jornada, Apuesta.jornada_id == Jornada.id).where(Apuesta.grupo_id == grupo_id, Jornada.estado == EstadoJornadaEnum.pendiente)
         return list(db.scalars(stmt).all())

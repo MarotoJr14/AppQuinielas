@@ -2,7 +2,7 @@ from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.models.apuesta import Apuesta
-from app.models.enums import CategoriaPremioEnum, EstadoApuestaEnum
+from app.models.enums import CategoriaPremioEnum, EstadoApuestaEnum, EstadoJornadaEnum
 from app.repositories.apuesta_repository import apuesta_repository
 from app.repositories.columna_repository import columna_repository
 from app.repositories.jornada_repository import jornada_repository
@@ -69,6 +69,30 @@ class ApuestaService:
     def listar_historial_grupo(self, db: Session, grupo_id: int) -> list[Apuesta]:
         apuestas = apuesta_repository.list_por_grupo_estado(db, grupo_id)
         return sorted(apuestas, key=lambda a: a.jornada.fecha_cierre, reverse=True)
+
+    def listar_en_curso_grupo(self, db: Session, grupo_id: int) -> list[Apuesta]:
+        return apuesta_repository.list_por_grupo_estado_jornada(
+            db,
+            grupo_id,
+            EstadoJornadaEnum.en_curso,
+            skip=0,
+            limit=1,
+        )
+
+    def listar_finalizadas_grupo(
+        self,
+        db: Session,
+        grupo_id: int,
+        skip: int = 0,
+        limit: int = 10,
+    ) -> list[Apuesta]:
+        return apuesta_repository.list_por_grupo_estado_jornada(
+            db,
+            grupo_id,
+            EstadoJornadaEnum.finalizada,
+            skip=skip,
+            limit=limit,
+        )
 
     def _calcular_aciertos_columna(self, db: Session, columna) -> tuple[int, int, int]:
         partidos = partido_repository.list_por_jornada(db, columna.apuesta.jornada_id)
